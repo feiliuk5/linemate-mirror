@@ -27,10 +27,12 @@ if [ -z "$XL_SECRET" ] || [ -z "$XL_UPLOAD_KEY" ] || [ -z "$XL_PASS_HASH" ]; the
   exit 2
 fi
 
-# 4) 监听地址：优先用平台注入的 PORT（面板服务端口填 8080）；关闭本地调试直链
+# 4) 监听地址：优先用平台注入的 PORT（面板服务端口填 8080）
+#    XL_DEV=1 表示由 gate.py 自己提供 /dl/ 签名直链下载（容器里没有 nginx 前置时必须如此；
+#    签名校验在 check_link 中强制执行，DEV 不会放行未签名/篡改的链接，Cloady/Vibe 同款做法）
 export XL_LISTEN="${XL_LISTEN:-0.0.0.0:${PORT:-8080}}"
 export XL_ROOT="${XL_ROOT:-/data}"
-export XL_DEV="${XL_DEV:-0}"
+export XL_DEV="${XL_DEV:-1}"
 
 mkdir -p "$XL_ROOT/packages" "$XL_ROOT/manifests" "$XL_ROOT/tmp"
 exec python3 "$APP_DIR/gate.py"

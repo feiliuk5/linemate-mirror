@@ -14,7 +14,7 @@
 
 1. 新建部署 → 仓库来源选「公开仓库」，填本仓库地址，分支 `main`。
 2. 设置：应用名自定（决定子域名），构建方式 Dockerfile，服务端口 `8080`，访问模式「公开」。
-3. 高级设置 → 环境变量，按 `env.example` 的键填写真实值（`XL_SECRET`、`XL_UPLOAD_KEY`、`XL_PASS_HASH` 必填，`XL_ROOT=/data`）。
+3. 高级设置 → 环境变量，按 `env.example` 的键填写真实值（`XL_SECRET`、`XL_UPLOAD_KEY`、`XL_PASS_HASH` 必填，`XL_ROOT=/data`，`XL_DEV=1`）。
 4. 创建部署，完成后访问 `https://<应用名>.apps.deployvera.com/healthz` 应返回 `ok`。
 
 ## 环境变量
@@ -29,7 +29,7 @@
 | `XL_MAX_UPLOAD_MB` | 单包上限（MB） | `2048` |
 | `XL_LINK_TTL` | 签名直链有效期（秒） | `604800` |
 | `XL_BASE_URL` | 对外基址；留空则按请求 Host 动态生成 | 空 |
-| `XL_DEV` | 本地调试用（开启未签名 `/dl/`），生产保持 `0` | `0` |
+| `XL_DEV` | 由 gate.py 自己提供 `/dl/` 签名直链下载（无 nginx 前置时必须为 `1`；签名仍强制校验，未签名/篡改链接返回 403/404） | `1` |
 
 ## 注意
 
