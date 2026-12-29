@@ -1,0 +1,6 @@
+.git
+env.default
+.env
+*.pyc
+__pycache__/
+password.txt
